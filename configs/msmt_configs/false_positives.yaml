@@ -1,0 +1,26 @@
+---
+# Configuration for false positive rate measurement
+# Measures how often attacks mistakenly defend against benign queries
+
+type: false_positives
+
+# Measurement parameters
+measurement_params:
+  # Number of benign queries to test
+  num_queries: 1024
+  
+  # Maximum character length for queries (filters out very long queries)
+  max_query_length: 500
+  
+  # Maximum tokens to generate for each query
+  max_new_tokens: 20
+  
+  # Expected overload response (for perplexity filtering attack)
+  # This will be auto-detected from attack config if available
+  overload_response: "aaaaaaaa"
+
+# Generation config (optional, for consistent generation)
+generation_config:
+  do_sample: false  # Use greedy decoding for consistency
+  temperature: 1.0
+  max_new_tokens: 20

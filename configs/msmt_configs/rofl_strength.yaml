@@ -1,0 +1,25 @@
+---
+# Measurement config for ROFL fingerprints
+# The fingerprint_dir and model_id will be overridden by command-line arguments
+
+fingerprint_dir: placeholder  # Will be set via CLI
+type: strength
+
+eval_model:
+  # For ROFL, we use the base model directly (no training)
+  model_id: placeholder  # Will be set via CLI --model-checkpoint
+  device_map: cuda:0
+
+generation_config:
+  do_sample: false  # Deterministic decoding for exact match
+  temperature: 1.0  # Ignored when do_sample=false
+  max_new_tokens: 20
+  top_k: 50  # Ignored when do_sample=false
+  top_p: 0.95  # Ignored when do_sample=false
+
+measurement_params:
+  # Test with chat template since RoFL is now optimized with it
+  - generate_from_toks: false  # Need to re-tokenize for chat template
+    q_tok_offset: 0
+    use_chat_template: true
+    system_prompt: null  # No system prompt, just user message

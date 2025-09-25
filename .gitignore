@@ -1,0 +1,15 @@
+# build artifacts
+**.egg-info
+**/__pycache__
+
+# scientific artifacts
+experiments
+logs
+
+# virtual environment
+.venv
+cache
+
+*.npz
+*.txt
+dump/*

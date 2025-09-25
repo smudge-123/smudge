@@ -1,0 +1,31 @@
+---
+fingerprint_dir: /path/to/fingerprints
+type: strength
+
+eval_model:
+  model_id: /path/to/model
+  device_map: cuda:0
+
+generation_config:
+  do_sample: false
+  temperature: 1.0
+
+measurement_params:
+# from tokens
+- generate_from_toks: true
+  q_tok_offset: 0
+  use_chat_template: false
+  system_prompt: null
+- generate_from_toks: true
+  q_tok_offset: 1
+  use_chat_template: false
+  system_prompt: null
+# from string
+- generate_from_toks: false
+  q_tok_offset: 0
+  use_chat_template: false
+  system_prompt: null
+- generate_from_toks: false
+  q_tok_offset: 1
+  use_chat_template: false
+  system_prompt: null

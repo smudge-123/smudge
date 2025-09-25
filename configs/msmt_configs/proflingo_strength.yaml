@@ -1,0 +1,28 @@
+---
+# Strength measurement config for ProFLingo fingerprints
+# The fingerprint_dir and model_id are intentionally placeholders; you can
+# override them via CLI flags to scripts/measure_fingerprints.py, or by
+# editing this file directly.
+
+fingerprint_dir: placeholder  # Will be set via CLI or edited
+type: strength
+
+eval_model:
+  model_id: placeholder  # Will be set via CLI --model-checkpoint or edited
+  device_map: cuda:0
+
+# Top-level generation config (loaded into HF GenerationConfig)
+generation_config:
+  do_sample: false        # Deterministic decoding for exact token match
+  temperature: 1.0        # Ignored when do_sample=false
+  max_new_tokens: 32      # Safe default; resp_length drives comparison
+  top_k: 50               # Ignored when do_sample=false
+  top_p: 0.95             # Ignored when do_sample=false
+
+# Measurement variants; ProFLingo queries are plain user strings (no chat template)
+measurement_params:
+  # Single measurement: chat template, no token offset
+  - generate_from_toks: false
+    q_tok_offset: 0
+    use_chat_template: true
+    system_prompt: null
